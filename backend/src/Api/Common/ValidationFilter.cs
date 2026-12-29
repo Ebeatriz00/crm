@@ -11,7 +11,7 @@ internal sealed class ValidationFilter<TRequest>(IValidator<TRequest> validator)
 
         return result.IsValid
             ? await next(context)
-            : TypedResults.ValidationProblem(result.ToDictionary());
+            : TypedResults.ValidationProblem(result.ToDictionary(), title: "Revisa los datos ingresados.");
     }
 }
 

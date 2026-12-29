@@ -5,6 +5,7 @@ namespace Api.Endpoints;
 internal static class ImportEndpoints
 {
     private const long MaxFileBytes = 2 * 1024 * 1024;
+    private const string InvalidFile = "Sube un archivo .xlsx de hasta 2 MB.";
     private const string XlsxContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
     public static IEndpointRouteBuilder MapImportEndpoints(this IEndpointRouteBuilder app)
@@ -18,7 +19,7 @@ internal static class ImportEndpoints
             {
                 if (file.Length is 0 or > MaxFileBytes || !file.FileName.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase))
                 {
-                    return TypedResults.ValidationProblem(new Dictionary<string, string[]> { ["file"] = ["Upload an .xlsx file up to 2 MB."] });
+                    return TypedResults.ValidationProblem(new Dictionary<string, string[]> { ["file"] = [InvalidFile] }, title: InvalidFile);
                 }
 
                 await using var content = file.OpenReadStream();

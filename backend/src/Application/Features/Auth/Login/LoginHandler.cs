@@ -15,7 +15,7 @@ public sealed class LoginHandler(IAppDbContext db, IPasswordHasher passwordHashe
 
         if (user is null || !passwordHasher.Verify(user, request.Password))
         {
-            throw new UnauthorizedException("Invalid email or password.");
+            throw new UnauthorizedException("Correo o contraseña incorrectos.");
         }
 
         var token = tokenService.Create(user);

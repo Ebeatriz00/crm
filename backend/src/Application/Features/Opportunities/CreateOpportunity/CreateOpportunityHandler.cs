@@ -16,7 +16,7 @@ public sealed class CreateOpportunityValidator : AbstractValidator<CreateOpportu
     {
         Include(new OpportunityDetailsValidator());
         RuleFor(x => x.AccountName).NotEmpty().MaximumLength(200);
-        RuleFor(x => x.AccountTaxId).Matches(AccountResolver.TaxIdPattern).WithMessage("The tax id must have 11 digits.");
+        RuleFor(x => x.AccountTaxId).Matches(AccountResolver.TaxIdPattern).WithMessage("El RUC debe tener 11 dígitos.");
     }
 }
 

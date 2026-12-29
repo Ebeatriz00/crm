@@ -44,7 +44,7 @@ internal sealed class ClosedXmlSpreadsheet : ISpreadsheet
         }
         catch (Exception error) when (error is not OutOfMemoryException)
         {
-            throw new DomainException("The file is not a valid .xlsx workbook.");
+            throw new DomainException("El archivo no es un Excel .xlsx válido.");
         }
     }
 

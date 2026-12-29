@@ -26,27 +26,27 @@ public static partial class ImportRowParser
 
         if (accountName.Length is 0 or > 200)
         {
-            Fail(0, "Required, up to 200 characters.");
+            Fail(0, "Obligatorio, máximo 200 caracteres.");
         }
 
         if (!TaxId().IsMatch(taxId))
         {
-            Fail(1, "Must have 11 digits.");
+            Fail(1, "Debe tener 11 dígitos.");
         }
 
         if (title.Length is 0 or > 150)
         {
-            Fail(2, "Required, up to 150 characters.");
+            Fail(2, "Obligatorio, máximo 150 caracteres.");
         }
 
         if (!decimal.TryParse(Cell(3), NumberStyles.Number, CultureInfo.InvariantCulture, out var amount) || amount < 0 || decimal.Round(amount, 2) != amount)
         {
-            Fail(3, "Must be a non-negative number with up to 2 decimals.");
+            Fail(3, "Debe ser un número no negativo con máximo 2 decimales.");
         }
 
         if (!DateOnly.TryParseExact(Cell(4), DateFormats, CultureInfo.InvariantCulture, DateTimeStyles.None, out var expectedClose))
         {
-            Fail(4, "Use the format yyyy-mm-dd or dd/mm/yyyy.");
+            Fail(4, "Usa el formato aaaa-mm-dd o dd/mm/aaaa.");
         }
 
         return errors.Count == before

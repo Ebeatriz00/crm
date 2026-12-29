@@ -24,7 +24,7 @@ export const useImport = () => {
   return useMutation({
     mutationFn: ({ file, dryRun }: { file: File; dryRun: boolean }) => upload(file, dryRun),
     onSuccess: (result) => {
-      if (result.imported > 0) queryClient.invalidateQueries()
+      if (result.imported > 0) return queryClient.invalidateQueries()
     },
   })
 }

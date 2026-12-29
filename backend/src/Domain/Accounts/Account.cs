@@ -11,8 +11,8 @@ public sealed class Account
     public Account(string name, string taxId)
     {
         Id = Guid.CreateVersion7();
-        Name = Guard.Required(name, nameof(Name));
-        TaxId = Guard.Required(taxId, nameof(TaxId));
+        Name = Guard.Required(name, "El nombre");
+        TaxId = Guard.Required(taxId, "El RUC");
     }
 
     public Guid Id { get; private set; }

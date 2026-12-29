@@ -20,7 +20,7 @@ public sealed class ImportOpportunitiesHandler(IAppDbContext db, ISpreadsheet sp
         var sheet = spreadsheet.Read(content);
         if (sheet.Count == 0 || !sheet[0].Select(h => h.Trim()).Take(ImportColumns.Headers.Length).SequenceEqual(ImportColumns.Headers, StringComparer.OrdinalIgnoreCase))
         {
-            throw new DomainException($"The first row must contain the columns: {string.Join(", ", ImportColumns.Headers)}.");
+            throw new DomainException($"La primera fila debe tener las columnas: {string.Join(", ", ImportColumns.Headers)}.");
         }
 
         var dataRows = sheet.Skip(1)
@@ -29,7 +29,7 @@ public sealed class ImportOpportunitiesHandler(IAppDbContext db, ISpreadsheet sp
             .ToList();
         if (dataRows.Count is 0 or > ImportColumns.MaxRows)
         {
-            throw new DomainException($"The file must have between 1 and {ImportColumns.MaxRows} rows.");
+            throw new DomainException($"El archivo debe tener entre 1 y {ImportColumns.MaxRows} filas.");
         }
 
         var errors = new List<ImportError>();
@@ -63,11 +63,11 @@ public sealed class ImportOpportunitiesHandler(IAppDbContext db, ISpreadsheet sp
             var ownerId = row.OwnerEmail is null ? currentUser.Id : users.GetValueOrDefault(row.OwnerEmail);
             if (ownerId == Guid.Empty)
             {
-                errors.Add(new ImportError(row.Row, ImportColumns.Headers[5], $"No user with email {row.OwnerEmail}."));
+                errors.Add(new ImportError(row.Row, ImportColumns.Headers[5], $"No existe un usuario con el correo {row.OwnerEmail}."));
             }
             else if (ownerId != currentUser.Id && !canAssign)
             {
-                errors.Add(new ImportError(row.Row, ImportColumns.Headers[5], "You can only import your own opportunities."));
+                errors.Add(new ImportError(row.Row, ImportColumns.Headers[5], "Solo puedes importar tus propias oportunidades."));
             }
             else
             {
@@ -83,7 +83,7 @@ public sealed class ImportOpportunitiesHandler(IAppDbContext db, ISpreadsheet sp
         var duplicates = rows
             .GroupBy(r => (r.TaxId, Title: r.Title.ToLowerInvariant()))
             .SelectMany(g => g.Skip(1))
-            .Select(r => new ImportError(r.Row, ImportColumns.Headers[2], "Duplicated in the file for the same RUC."));
+            .Select(r => new ImportError(r.Row, ImportColumns.Headers[2], "Repetida en el archivo para el mismo RUC."));
         errors.AddRange(duplicates);
     }
 }

@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, Navigate } from 'react-router'
 import { RequireAuth } from '../features/auth/RequireAuth'
 import { MainLayout } from '../layouts/MainLayout'
 import { DashboardPage } from '../pages/DashboardPage'
@@ -15,7 +15,8 @@ export const router = createBrowserRouter([
       {
         element: <MainLayout />,
         children: [
-          { index: true, element: <DashboardPage /> },
+          { index: true, element: <Navigate to="/pipeline" replace /> },
+          { path: 'dashboard', element: <DashboardPage /> },
           { path: 'pipeline', element: <PipelinePage /> },
           { path: 'import', element: <ImportPage /> },
         ],

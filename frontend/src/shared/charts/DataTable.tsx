@@ -7,10 +7,10 @@ export function DataTable({
 }) {
   return (
     <details className="mt-3 text-xs">
-      <summary className="cursor-pointer text-slate-500">Ver como tabla</summary>
+      <summary className="cursor-pointer text-muted">Ver como tabla</summary>
       <table className="mt-2 w-full">
         <thead>
-          <tr className="text-left text-slate-500">
+          <tr className="text-left text-muted">
             {headers.map((header) => (
               <th key={header} className="py-1 font-medium">
                 {header}
@@ -20,7 +20,7 @@ export function DataTable({
         </thead>
         <tbody className="tabular-nums">
           {rows.map((row) => (
-            <tr key={String(row[0])} className="border-t border-slate-100">
+            <tr key={String(row[0])} className="border-t border-line">
               {row.map((cell, i) => (
                 <td key={i} className="py-1">
                   {cell}

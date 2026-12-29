@@ -21,7 +21,7 @@ export function MonthChart({ months }: { months: Dashboard['months'] }) {
   return (
     <Card>
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="font-semibold">Cierres por mes</h2>
+        <h2 className="text-lg font-bold">Cierres por mes</h2>
         <Legend items={chartSeries} />
       </div>
       <ColumnChart series={chartSeries} groups={groups} />

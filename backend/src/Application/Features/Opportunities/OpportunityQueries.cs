@@ -15,7 +15,7 @@ public static class OpportunityQueries
 
     public static async Task<Opportunity> GetOpportunityAsync(this IAppDbContext db, Guid id, ICurrentUser user, CancellationToken cancellationToken) =>
         await db.Opportunities.VisibleTo(user).SingleOrDefaultAsync(o => o.Id == id, cancellationToken)
-        ?? throw new NotFoundException("Opportunity");
+        ?? throw new NotFoundException("la oportunidad");
 
     public static IQueryable<OpportunityResponse> ToResponses(this IQueryable<Opportunity> opportunities, IAppDbContext db) =>
         from o in opportunities

@@ -1,36 +1,52 @@
-import { Table } from '../../shared/ui/Table'
+import { CircleCheck } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { Link } from 'react-router'
+import { Button } from '../../shared/ui/Button'
 import type { ImportResult } from './api'
+import { ErrorSheet } from './ErrorSheet'
 
-export function ImportResultView({ result }: { result: ImportResult }) {
-  if (result.imported > 0) {
-    return (
-      <p className="text-sm text-emerald-700">Se importaron {result.imported} oportunidades.</p>
-    )
-  }
+type ImportResultViewProps = { result: ImportResult; importing: boolean; onImport: () => void }
 
-  if (result.errors.length === 0) {
+export function ImportResultView({ result, importing, onImport }: ImportResultViewProps) {
+  if (result.imported > 0)
     return (
-      <p className="text-sm text-emerald-700">
-        Las {result.rows} filas son válidas. Ya puedes importarlas.
-      </p>
+      <Ready title={`Se importaron ${result.imported} oportunidades`}>
+        <Link to="/pipeline" className="font-semibold text-accent-600 underline">
+          Verlas en el pipeline
+        </Link>
+      </Ready>
     )
-  }
+
+  if (result.errors.length === 0)
+    return (
+      <Ready title={`Todo correcto en ${result.rows} filas`}>
+        <Button loading={importing} onClick={onImport}>
+          Importar {result.rows} oportunidades
+        </Button>
+      </Ready>
+    )
 
   return (
-    <div className="flex flex-col gap-2">
-      <p className="text-sm text-red-700">
-        {result.errors.length} errores en {result.rows} filas. Corrige el archivo y vuelve a
-        validarlo: no se importa nada hasta que todo esté correcto.
+    <section>
+      <h2 className="text-lg font-bold">
+        {result.errors.length} errores en {result.rows} filas
+      </h2>
+      <p className="mt-1 mb-4 text-sm text-muted">
+        No se importó nada. Corrige estas celdas en tu archivo y vuelve a soltarlo.
       </p>
-      <Table
-        rows={result.errors}
-        rowKey={(e) => `${e.row}-${e.column}`}
-        columns={[
-          { header: 'Fila', align: 'right', cell: (e) => e.row },
-          { header: 'Columna', cell: (e) => e.column },
-          { header: 'Problema', cell: (e) => e.message },
-        ]}
-      />
+      <ErrorSheet errors={result.errors} />
+    </section>
+  )
+}
+
+function Ready({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-4 rounded-panel bg-emerald-50 p-6 text-emerald-900">
+      <p className="flex items-center gap-3 text-lg font-bold">
+        <CircleCheck className="size-6" aria-hidden />
+        {title}
+      </p>
+      {children}
     </div>
   )
 }

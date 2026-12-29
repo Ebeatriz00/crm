@@ -39,11 +39,11 @@ public sealed class Opportunity
         EnsureOpen();
         if (Stage >= Stage.Proposal && amount <= 0)
         {
-            throw new DomainException("An opportunity with a proposal must have an amount.");
+            throw new DomainException("Una oportunidad con propuesta debe tener monto.");
         }
 
-        Title = Guard.Required(title, nameof(Title));
-        Amount = Guard.NotNegative(amount, nameof(Amount));
+        Title = Guard.Required(title, "El título");
+        Amount = Guard.NotNegative(amount, "El monto");
         ExpectedClose = expectedClose;
     }
 
@@ -52,12 +52,12 @@ public sealed class Opportunity
         EnsureOpen();
         if (!stage.IsOpen())
         {
-            throw new DomainException("Use win or lose to close an opportunity.");
+            throw new DomainException("Para cerrar una oportunidad, márcala como ganada o perdida.");
         }
 
         if (stage >= Stage.Proposal && Amount <= 0)
         {
-            throw new DomainException("Set an amount before sending a proposal.");
+            throw new DomainException("Ponle un monto antes de pasarla a propuesta.");
         }
 
         Stage = stage;
@@ -68,7 +68,7 @@ public sealed class Opportunity
         EnsureOpen();
         if (Stage < Stage.Proposal)
         {
-            throw new DomainException("Only opportunities with a proposal can be won.");
+            throw new DomainException("Solo se gana desde propuesta o negociación.");
         }
 
         Close(Stage.Won, null, now);
@@ -77,7 +77,7 @@ public sealed class Opportunity
     public void Lose(string reason, DateTimeOffset now)
     {
         EnsureOpen();
-        Close(Stage.Lost, Guard.Required(reason, "Reason"), now);
+        Close(Stage.Lost, Guard.Required(reason, "El motivo"), now);
     }
 
     private void Close(Stage stage, string? reason, DateTimeOffset now)
@@ -91,7 +91,7 @@ public sealed class Opportunity
     {
         if (!Stage.IsOpen())
         {
-            throw new DomainException("The opportunity is already closed.");
+            throw new DomainException("La oportunidad ya está cerrada.");
         }
     }
 }

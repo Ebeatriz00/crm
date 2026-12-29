@@ -14,6 +14,18 @@ Los vendedores registran oportunidades y las mueven por las etapas del pipeline,
 
 Contraseña: `Demo123!`
 
+## Experiencia
+
+![Horizonte del pipeline con las oportunidades por fecha de cierre y monto](docs/screenshots/horizon.png)
+
+- **Horizonte:** cada burbuja es una oportunidad; su tamaño es el monto, su posición la fecha de cierre y su fila la etapa. Al arrastrarla cambian etapa y fecha, y el pronóstico muestra la diferencia antes de soltar.
+- **Tablero:** las mismas oportunidades en columnas, con zonas para marcarlas como ganadas o perdidas. Todo se puede hacer también desde el panel de detalle, con teclado o en pantallas táctiles.
+- **Vencidas:** las fechas de cierre pasadas se marcan y se filtran con un clic.
+- **Importación:** al soltar el Excel se valida solo, y los errores aparecen en la celda que hay que corregir.
+- **Buscador global** con `Ctrl K`.
+
+<img src="docs/screenshots/deal-mobile.png" alt="Detalle de una oportunidad en el celular" width="280">
+
 ## Reglas de negocio
 
 - **Etapas:** prospección (10 %), calificación (25 %), propuesta (50 %) y negociación (75 %). La oportunidad se mueve libremente entre etapas abiertas.

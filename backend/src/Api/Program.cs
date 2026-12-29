@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json.Serialization;
 
 using Api.Common;
@@ -6,12 +7,16 @@ using Api.Endpoints;
 using Application;
 using Application.Abstractions;
 
+using FluentValidation;
+
 using Infrastructure;
 using Infrastructure.Persistence;
 
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+ValidatorOptions.Global.LanguageManager.Culture = new CultureInfo("es");
 
 builder.Services.AddApplication().AddInfrastructure();
 builder.Services.AddHttpContextAccessor();

@@ -10,7 +10,7 @@ public sealed class CloseOpportunityValidator : AbstractValidator<CloseOpportuni
 {
     public CloseOpportunityValidator()
     {
-        RuleFor(x => x.LostReason).NotEmpty().When(x => !x.Won).WithMessage("A reason is required to lose an opportunity.");
+        RuleFor(x => x.LostReason).NotEmpty().When(x => !x.Won).WithMessage("Indica el motivo para marcarla como perdida.");
         RuleFor(x => x.LostReason).MaximumLength(300);
     }
 }

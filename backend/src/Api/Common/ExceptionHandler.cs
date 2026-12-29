@@ -13,12 +13,12 @@ internal sealed class ExceptionHandler(IProblemDetailsService problemDetails, IL
     {
         var (status, title, detail) = exception switch
         {
-            NotFoundException => (StatusCodes.Status404NotFound, "Not found", exception.Message),
-            UnauthorizedException => (StatusCodes.Status401Unauthorized, "Unauthorized", exception.Message),
-            ConflictException => (StatusCodes.Status409Conflict, "Conflict", exception.Message),
-            DbUpdateConcurrencyException => (StatusCodes.Status409Conflict, "Conflict", "The record was modified by someone else. Reload and try again."),
-            DomainException => (StatusCodes.Status422UnprocessableEntity, "Business rule violated", exception.Message),
-            _ => (StatusCodes.Status500InternalServerError, "Unexpected error", null)
+            NotFoundException => (StatusCodes.Status404NotFound, "No encontrado", exception.Message),
+            UnauthorizedException => (StatusCodes.Status401Unauthorized, "No autorizado", exception.Message),
+            ConflictException => (StatusCodes.Status409Conflict, "Conflicto", exception.Message),
+            DbUpdateConcurrencyException => (StatusCodes.Status409Conflict, "Conflicto", "Otra persona modificó el registro. Recarga e inténtalo de nuevo."),
+            DomainException => (StatusCodes.Status422UnprocessableEntity, "Regla de negocio incumplida", exception.Message),
+            _ => (StatusCodes.Status500InternalServerError, "Error inesperado", null)
         };
 
         if (status == StatusCodes.Status500InternalServerError)

@@ -6,7 +6,7 @@ export function ImportPage() {
     <>
       <PageHeader
         title="Importar oportunidades"
-        description="Carga masiva desde Excel con validación previa."
+        description="Hasta 500 filas por archivo de Excel."
       />
       <ImportPanel />
     </>

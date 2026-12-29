@@ -1,40 +1,33 @@
+import { Plus } from 'lucide-react'
 import { useState } from 'react'
 import { useOpportunities } from '../features/opportunities/api'
 import { NewOpportunityForm } from '../features/opportunities/components/forms'
-import { PipelineBoard } from '../features/opportunities/components/PipelineBoard'
-import { useSession } from '../shared/auth/session'
+import { Pipeline } from '../features/opportunities/Pipeline'
 import { Button } from '../shared/ui/Button'
 import { Modal } from '../shared/ui/Modal'
 import { PageHeader } from '../shared/ui/PageHeader'
 import { QueryState } from '../shared/ui/QueryState'
-import { TextField } from '../shared/ui/TextField'
 
 export function PipelinePage() {
-  const [search, setSearch] = useState('')
   const [creating, setCreating] = useState(false)
-  const opportunities = useOpportunities(search)
-  const showOwner = useSession()?.user.role !== 'User'
+  const opportunities = useOpportunities()
+  const close = () => setCreating(false)
 
   return (
     <>
       <PageHeader
         title="Pipeline"
-        description="Oportunidades abiertas por etapa."
-        actions={<Button onClick={() => setCreating(true)}>Nueva oportunidad</Button>}
+        description="Arrastra una oportunidad, o ábrela, para cambiar su etapa o su cierre."
+        actions={
+          <Button onClick={() => setCreating(true)}>
+            <Plus className="size-4" aria-hidden />
+            Nueva oportunidad
+          </Button>
+        }
       />
-      <TextField
-        label="Buscar"
-        type="search"
-        placeholder="Oportunidad, empresa o RUC"
-        className="mb-4 max-w-sm"
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
-      <QueryState query={opportunities}>
-        {(data) => <PipelineBoard opportunities={data} showOwner={showOwner} />}
-      </QueryState>
-      <Modal open={creating} title="Nueva oportunidad" onClose={() => setCreating(false)}>
-        {creating && <NewOpportunityForm onDone={() => setCreating(false)} />}
+      <QueryState query={opportunities}>{(deals) => <Pipeline deals={deals} />}</QueryState>
+      <Modal open={creating} placement="side" title="Nueva oportunidad" onClose={close}>
+        <NewOpportunityForm onDone={close} />
       </Modal>
     </>
   )

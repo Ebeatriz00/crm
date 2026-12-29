@@ -6,6 +6,7 @@ export function useTooltip() {
   const [tooltip, setTooltip] = useState<TooltipState>(null)
 
   const bind = (content: string) => ({
+    role: 'img',
     tabIndex: 0,
     'aria-label': content,
     onMouseMove: (e: MouseEvent) => setTooltip({ x: e.clientX, y: e.clientY, content }),
