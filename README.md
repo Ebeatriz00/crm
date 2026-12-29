@@ -4,7 +4,7 @@ Los vendedores registran oportunidades y las mueven por las etapas del pipeline,
 
 > Demo de portafolio con datos ficticios, construida desde cero.
 
-**Demo:** https://crm.erika-fasanando.com · **API:** https://api-crm.erika-fasanando.com/scalar
+**Demo:** https://crm.erika-fasanando.com · **API:** https://crm-api-6nnj.onrender.com/scalar
 
 | Usuario | Rol | Puede |
 |---|---|---|
